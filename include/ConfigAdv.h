@@ -107,6 +107,7 @@ public:
 	// town settings
 	int			town_ai_emerge_nation_pop_limit;
 	int			town_ai_emerge_town_pop_limit;
+	int			town_ai_emerge_nation_interval;		// days: how often an independent town thinks about forming a kingdom, and the minimum gap between new kingdoms
 	char			town_migration;
 	char			town_loyalty_qol;
 

@@ -21,6 +21,14 @@ estilo de juego. Esta rama incluye todo lo de la rama `7kmod`, documentado en
 
 ## [Sin publicar]
 
+### Agregado
+- **`town_ai_emerge_nation_interval`** en `config.txt` (`ADVANCED_CONFIG.md`): cada
+  cuánto surgen reinos nuevos de los pueblos independientes, en días (por defecto `365`,
+  como en el original; de `1` a `3650`). Es cada cuánto lo piensa cada pueblo y el
+  tiempo mínimo entre reinos nuevos, así que decide qué tan rápido se vuelve a ocupar
+  el lugar de un reino de la IA destruido. Todos los jugadores de una partida
+  multijugador deben tener el mismo valor.
+
 ---
 
 ## [0.4.0] - 2026-11-20

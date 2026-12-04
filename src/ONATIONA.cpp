@@ -113,7 +113,7 @@ void NationArray::deinit()
 //
 int NationArray::new_nation(int nationType, int raceId, int colorSchemeId, uint32_t dpPlayerId)
 {
-	err_when( info.game_date < last_del_nation_date + NEW_NATION_INTERVAL_DAYS );
+	err_when( info.game_date < last_del_nation_date + config_adv.town_ai_emerge_nation_interval );
 
 	//--------------------------------------------------------//
 
@@ -164,7 +164,7 @@ int NationArray::new_nation(int nationType, int raceId, int colorSchemeId, uint3
 //
 int NationArray::new_nation(NewNationPara& nationPara)
 {
-	err_when( info.game_date < last_del_nation_date + NEW_NATION_INTERVAL_DAYS );
+	err_when( info.game_date < last_del_nation_date + config_adv.town_ai_emerge_nation_interval );
 
 	//--------------------------------------------------------//
 
@@ -534,8 +534,8 @@ int NationArray::can_form_new_ai_nation()
 	return config.new_nation_emerge &&
 			 nation_array.ai_nation_count < config.ai_nation_count &&
 			 nation_array.nation_count < MAX_NATION &&
-			 info.game_date > last_del_nation_date + NEW_NATION_INTERVAL_DAYS &&
-			 info.game_date > last_new_nation_date + NEW_NATION_INTERVAL_DAYS;
+			 info.game_date > last_del_nation_date + config_adv.town_ai_emerge_nation_interval &&		// NEW_NATION_INTERVAL_DAYS originally
+			 info.game_date > last_new_nation_date + config_adv.town_ai_emerge_nation_interval;
 }
 //--------- End of function NationArray::can_form_new_ai_nation ---------//
 

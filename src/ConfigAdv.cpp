@@ -310,6 +310,7 @@ void ConfigAdv::reset()
 
 	town_ai_emerge_nation_pop_limit = 60 * MAX_NATION;
 	town_ai_emerge_town_pop_limit = 1000;
+	town_ai_emerge_nation_interval = 365;		// original: once a year (NEW_NATION_INTERVAL_DAYS)
 	town_migration = 1;
 	town_loyalty_qol = 1;
 
@@ -542,6 +543,14 @@ int ConfigAdv::set(char *name, char *value)
 	{
 		if( !read_int(value, &town_ai_emerge_town_pop_limit) )
 			return 0;
+	}
+	else if( !strcmp(name, "town_ai_emerge_nation_interval") )
+	{
+		if( !read_int(value, &town_ai_emerge_nation_interval) )
+			return 0;
+		if( CHECK_BOUND(town_ai_emerge_nation_interval, 1, 3650) )
+			return 0;
+		update_check_sum(name, value);
 	}
 	else if( !strcmp(name, "town_migration") )
 	{

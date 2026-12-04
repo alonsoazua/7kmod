@@ -22,6 +22,13 @@ the game plays. This branch includes everything in the `7kmod` branch, documente
 
 ## [Unreleased]
 
+### Added
+- **`town_ai_emerge_nation_interval`** in `config.txt` (`ADVANCED_CONFIG.en.md`): how
+  often new kingdoms emerge from independent towns, in days (default `365`, as in the
+  original; `1` to `3650`). It's how often each town thinks about it and the minimum gap
+  between new kingdoms, so it sets how fast the place of a destroyed AI kingdom is filled
+  again. All players of a multiplayer game must have the same value.
+
 ---
 
 ## [0.4.0] - 2026-11-20

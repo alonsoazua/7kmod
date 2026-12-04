@@ -74,7 +74,9 @@ void Town::think_independent_town()
 
 	//----- think about form a new nation -----//
 
-	if( info.game_date%365 == town_recno%365 )
+	int emergeInterval = config_adv.town_ai_emerge_nation_interval;		// 365 originally
+
+	if( info.game_date%emergeInterval == town_recno%emergeInterval )
 	{
 		LOG_MSG(" Town::think_independent_form_new_nation");
 		think_independent_form_new_nation();
